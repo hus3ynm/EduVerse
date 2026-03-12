@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVerse — Gələcəyin Təhsil Platformu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS & ROOT
+═══════════════════════════════════════════ */
+:root {
+  --void: #03040a;
+  --deep: #070b14;
+  --surface: #0d1220;
+  --card: #111827;
+  --card2: #151d2e;
+  --border: rgba(99,179,255,0.1);
+  --border2: rgba(99,179,255,0.05);
+
+  --neon: #4af0c4;
+  --neon2: #7b6cff;
+  --neon3: #ff6b9d;
+  --neon4: #ffd166;
+  --neon5: #06d6ff;
+  --neon6: #a8ff78;
+
+  --text: #e8f0ff;
+  --text2: #8a9bc4;
+  --text3: #4d5f85;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  --glow-neon: 0 0 20px rgba(74,240,196,0.4), 0 0 60px rgba(74,240,196,0.15);
+  --glow-purple: 0 0 20px rgba(123,108,255,0.4), 0 0 60px rgba(123,108,255,0.15);
+  --glow-pink: 0 0 20px rgba(255,107,157,0.4), 0 0 60px rgba(255,107,157,0.15);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.04) inset;
+
+  --sidebar-w: 260px;
+  --header-h: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--void);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--neon2); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════
+   ANIMATED COSMIC CANVAS BACKGROUND
+═══════════════════════════════════════════ */
+#cosmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ═══════════════════════════════════════════
+   APP LAYOUT
+═══════════════════════════════════════════ */
+#app { position: relative; z-index: 1; }
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: rgba(7,11,20,0.95);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--glow-neon);
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+.logo-icon:hover { transform: rotateY(180deg); }
+
+.logo-text { line-height: 1; }
+.logo-text strong { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--neon), var(--neon2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+.logo-text span { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+
+.sidebar-user {
+  padding: 14px 16px;
+  margin: 12px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon2), var(--neon3));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 10px; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 2px; }
+.role-free { background: rgba(255,107,157,0.15); color: var(--neon3); }
+.role-premium { background: rgba(255,209,102,0.15); color: var(--neon4); }
+.role-admin { background: rgba(74,240,196,0.15); color: var(--neon); }
+
+.sidebar-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+
+.nav-section { padding: 8px 16px 4px; font-size: 10px; font-family: var(--font-mono); color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  margin: 2px 8px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text2);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--neon);
+  border-radius: 0 2px 2px 0;
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-item:hover { background: rgba(74,240,196,0.05); color: var(--text); }
+
+.nav-item.active {
+  background: rgba(74,240,196,0.08);
+  color: var(--neon);
+}
+.nav-item.active::before { transform: scaleY(1); }
+
+.nav-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.nav-item:hover .nav-icon, .nav-item.active .nav-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: var(--neon2);
+  color: white;
+}
+
+.sidebar-bottom {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+
+.sidebar-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-display);
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.sidebar-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.sidebar-btn.danger:hover { border-color: var(--neon3); color: var(--neon3); }
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--header-h);
+  background: rgba(7,11,20,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text2);
+  flex: 1;
+}
+
+.topbar-breadcrumb .current {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 8px 16px;
+  min-width: 280px;
+  transition: all 0.2s ease;
+}
+.topbar-search:focus-within {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px rgba(74,240,196,0.1);
+}
+.topbar-search input {
+  background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font-display);
+  font-size: 13px; flex: 1;
+  min-width: 0;
+}
+.topbar-search input::placeholder { color: var(--text3); }
+.topbar-search span { color: var(--text3); font-size: 16px; }
+
+.topbar-actions { display: flex; gap: 8px; }
+
+.topbar-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.topbar-btn:hover { background: var(--card2); color: var(--text); border-color: var(--neon); }
+.topbar-btn .notif-dot {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  background: var(--neon3);
+  border-radius: 50%;
+  border: 1.5px solid var(--void);
+}
+
+.page-content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+/* ═══════════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════════ */
+.landing-page { display: none; }
+.landing-page.visible { display: block; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 80px 40px;
+  position: relative;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(74,240,196,0.08);
+  border: 1px solid rgba(74,240,196,0.25);
+  border-radius: 40px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--neon);
+  margin-bottom: 28px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--neon);
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes spin3d { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes pulse-glow { 0%,100% { box-shadow: var(--glow-neon); } 50% { box-shadow: 0 0 40px rgba(74,240,196,0.6), 0 0 100px rgba(74,240,196,0.2); } }
+@keyframes orbit { from { transform: rotate(0deg) translateX(100px) rotate(0deg); } to { transform: rotate(360deg) translateX(100px) rotate(-360deg); } }
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes typewriter { from { width: 0; } to { width: 100%; } }
+@keyframes progress-fill { from { width: 0; } to { width: var(--p); } }
+
+.hero-title {
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero-title .line1 {
+  display: block;
+  color: var(--text);
+}
+
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon3), var(--neon));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 0.8s ease 0.3s both, shimmer 4s linear infinite;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+
+.btn-primary {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border: none;
+  border-radius: 40px;
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--glow-neon);
+  letter-spacing: -0.3px;
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 40px rgba(74,240,196,0.4), 0 0 80px rgba(74,240,196,0.2); }
+
+.btn-secondary {
+  padding: 14px 32px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: var(--neon2); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat-val {
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+.hero-stat-label { font-size: 12px; color: var(--text3); font-family: var(--font-mono); }
+
+/* FEATURE CARDS — 3D TILT */
+.features-section {
+  padding: 80px 60px;
+}
+
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--neon);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--text) 50%, var(--text2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 28px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(74,240,196,0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.feature-card:hover::before { opacity: 1; }
+.feature-card:hover { transform: translateY(-8px) rotateX(2deg); border-color: rgba(74,240,196,0.2); box-shadow: var(--shadow-card), 0 20px 60px rgba(0,0,0,0.4); }
+
+.feature-icon-wrap {
+  width: 60px; height: 60px;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin-bottom: 18px;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.feature-card:hover .feature-icon-wrap {
+  transform: rotateY(15deg) rotateX(-10deg) scale(1.1);
+}
+
+.fi-neon { background: rgba(74,240,196,0.1); box-shadow: inset 0 0 20px rgba(74,240,196,0.1); }
+.fi-purple { background: rgba(123,108,255,0.1); box-shadow: inset 0 0 20px rgba(123,108,255,0.1); }
+.fi-pink { background: rgba(255,107,157,0.1); box-shadow: inset 0 0 20px rgba(255,107,157,0.1); }
+.fi-amber { background: rgba(255,209,102,0.1); box-shadow: inset 0 0 20px rgba(255,209,102,0.1); }
+.fi-blue { background: rgba(6,214,255,0.1); box-shadow: inset 0 0 20px rgba(6,214,255,0.1); }
+.fi-green { background: rgba(168,255,120,0.1); box-shadow: inset 0 0 20px rgba(168,255,120,0.1); }
+
+.feature-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+.feature-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   AUTH MODAL
+═══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(3,4,10,0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+.auth-modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 36px;
+  width: min(460px, 94vw);
+  position: relative;
+  animation: scaleIn 0.3s ease;
+  box-shadow: 0 30px 100px rgba(0,0,0,0.6);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease;
+}
+.modal-close:hover { background: var(--card2); color: var(--text); }
+
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--deep);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.auth-tab.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 7px; letter-spacing: 0.3px; }
+
+.form-input {
+  width: 100%;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.form-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(74,240,196,0.1); }
+.form-input::placeholder { color: var(--text3); }
+
+.auth-btn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+.auth-btn:hover { transform: translateY(-2px); box-shadow: var(--glow-neon); }
+
+.demo-accounts {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.demo-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); margin-bottom: 10px; text-align: center; }
+.demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.demo-btn {
+  padding: 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--deep);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--font-display);
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.demo-btn:hover { border-color: var(--neon2); color: var(--text); background: rgba(123,108,255,0.05); }
+.demo-btn strong { display: block; font-size: 12px; color: var(--text); }
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════ */
+.page-section { display: none; }
+.page-section.visible { display: block; }
+
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+.page-subtitle { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+.stat-card.c1::after { background: var(--neon); }
+.stat-card.c2::after { background: var(--neon2); }
+.stat-card.c3::after { background: var(--neon3); }
+.stat-card.c4::after { background: var(--neon4); }
+
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+
+.stat-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.stat-icon-3d {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+.stat-card:hover .stat-icon-3d { transform: rotateX(-15deg) rotateY(15deg) scale(1.1); }
+
+.stat-change {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: rgba(74,240,196,0.1);
+  color: var(--neon);
+}
+
+.stat-val { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
+.stat-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* XP Bar */
+.xp-bar-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.xp-info { flex: 1; }
+.xp-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.xp-label span { color: var(--neon); font-family: var(--font-mono); }
+.xp-track { height: 8px; background: var(--deep); border-radius: 4px; overflow: hidden; }
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  border-radius: 4px;
+  transition: width 1s ease;
+  box-shadow: 0 0 10px rgba(74,240,196,0.5);
+}
+.xp-level {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon2), var(--neon3));
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: var(--glow-purple);
+}
+.xp-level-num { font-size: 16px; font-weight: 800; line-height: 1; }
+.xp-level-lbl { font-size: 8px; font-family: var(--font-mono); opacity: 0.8; }
+
+/* Subject cards */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.subject-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.subject-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.sc-c1::before { background: linear-gradient(90deg, var(--neon), var(--neon2)); }
+.sc-c2::before { background: linear-gradient(90deg, var(--neon2), var(--neon3)); }
+.sc-c3::before { background: linear-gradient(90deg, var(--neon3), var(--neon4)); }
+.sc-c4::before { background: linear-gradient(90deg, var(--neon4), var(--neon5)); }
+.sc-c5::before { background: linear-gradient(90deg, var(--neon5), var(--neon6)); }
+
+.subject-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--shadow-card), 0 20px 50px rgba(0,0,0,0.3); border-color: rgba(74,240,196,0.15); }
+
+.subject-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+  display: block;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+.subject-card:hover .subject-icon { transform: rotateY(20deg) rotateX(-10deg) scale(1.15); }
+
+.subject-name { font-size: 17px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+.subject-meta { font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 12px; }
+
+.subject-progress { margin-top: 14px; }
+.subject-prog-bar { height: 3px; background: var(--deep); border-radius: 2px; overflow: hidden; }
+.subject-prog-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+.subject-prog-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); margin-top: 5px; }
+
+/* ═══════════════════════════════════════════
+   SUBJECTS / TOPICS / LESSONS
+═══════════════════════════════════════════ */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+.back-btn:hover { border-color: var(--neon); color: var(--neon); }
+
+.topics-list { display: flex; flex-direction: column; gap: 12px; }
+
+.topic-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.topic-item:hover { border-color: rgba(74,240,196,0.2); }
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+}
+
+.topic-num {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--deep);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neon);
+  flex-shrink: 0;
+}
+
+.topic-info { flex: 1; }
+.topic-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.topic-meta { font-size: 12px; color: var(--text2); }
+.topic-toggle { color: var(--text3); transition: transform 0.3s ease; }
+.topic-item.open .topic-toggle { transform: rotate(90deg); }
+
+.lessons-list {
+  padding: 0 20px 16px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.topic-item.open .lessons-list { display: flex; }
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--deep);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lesson-item:hover { background: rgba(74,240,196,0.04); border-color: rgba(74,240,196,0.15); }
+.lesson-item.locked { opacity: 0.5; cursor: not-allowed; }
+
+.lesson-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ld-done { background: var(--neon); }
+.ld-active { background: var(--neon2); animation: blink 2s infinite; }
+.ld-lock { background: var(--text3); }
+
+.lesson-name { flex: 1; font-size: 14px; font-weight: 500; }
+.lesson-dur { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+.lesson-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+.lb-free { background: rgba(74,240,196,0.1); color: var(--neon); }
+.lb-premium { background: rgba(255,209,102,0.1); color: var(--neon4); }
+
+/* ═══════════════════════════════════════════
+   LESSON DETAIL
+═══════════════════════════════════════════ */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.lesson-main {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+.lesson-hero {
+  padding: 32px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.lesson-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--neon2);
+  opacity: 0.05;
+  filter: blur(40px);
+}
+
+.lesson-tag-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.lesson-tag {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.lt-subj { border-color: rgba(74,240,196,0.3); color: var(--neon); background: rgba(74,240,196,0.05); }
+.lt-topic { border-color: rgba(123,108,255,0.3); color: var(--neon2); background: rgba(123,108,255,0.05); }
+.lt-dur { border-color: var(--border); color: var(--text2); }
+
+.lesson-title { font-size: 30px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+.lesson-desc { font-size: 15px; color: var(--text2); line-height: 1.7; }
+
+.lesson-body { padding: 32px; }
+
+/* Content blocks */
+.content-block { margin-bottom: 28px; }
+.cb-title { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.cb-title::before { content: ''; width: 4px; height: 20px; background: var(--neon); border-radius: 2px; }
+.cb-text { font-size: 15px; color: var(--text2); line-height: 1.8; }
+
+.formula-box {
+  background: var(--deep);
+  border: 1px solid rgba(123,108,255,0.3);
+  border-radius: var(--r-md);
+  padding: 20px 24px;
+  margin: 16px 0;
+  position: relative;
+}
+.formula-box::before {
+  content: 'FORMULA';
+  position: absolute;
+  top: -8px; left: 16px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  background: var(--neon2);
+  color: var(--void);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.formula-box .formula { font-size: 22px; font-family: var(--font-mono); color: var(--neon4); text-align: center; display: block; margin: 8px 0; }
+.formula-box .formula-note { font-size: 13px; color: var(--text2); margin-top: 8px; }
+
+.code-block {
+  background: #0a0d18;
+  border: 1px solid rgba(74,240,196,0.15);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin: 16px 0;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(74,240,196,0.1);
+}
+.code-lang { font-size: 11px; font-family: var(--font-mono); color: var(--neon); }
+.code-copy {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text3);
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--text2);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.code-copy:hover { color: var(--neon); }
+.code-body { padding: 16px; overflow-x: auto; }
+.code-body pre { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre; }
+.kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; } .num { color: #f78c6c; } .cm { color: #546e7a; font-style: italic; }
+
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+.step-item { display: flex; gap: 14px; align-items: flex-start; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon2), var(--neon));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--void);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-text { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+.insight-box {
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin: 16px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.insight-box.info { background: rgba(6,214,255,0.06); border: 1px solid rgba(6,214,255,0.2); }
+.insight-box.warn { background: rgba(255,209,102,0.06); border: 1px solid rgba(255,209,102,0.2); }
+.insight-box.tip { background: rgba(74,240,196,0.06); border: 1px solid rgba(74,240,196,0.2); }
+.insight-icon { font-size: 20px; flex-shrink: 0; }
+.insight-content { font-size: 14px; color: var(--text2); line-height: 1.65; }
+.insight-content strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+/* Lesson sidebar */
+.lesson-sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.lesson-sidebar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+}
+
+.lsc-title { font-size: 13px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: var(--text2); }
+.lsc-title span { font-size: 16px; }
+
+.chapter-list { display: flex; flex-direction: column; gap: 6px; }
+.chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  transition: all 0.2s ease;
+}
+.chapter-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.chapter-item.active { background: rgba(74,240,196,0.08); color: var(--neon); }
+.chapter-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+.complete-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border: none;
+  border-radius: var(--r-md);
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.complete-btn:hover { transform: translateY(-2px); box-shadow: var(--glow-neon); }
+
+/* ═══════════════════════════════════════════
+   AI CHAT
+═══════════════════════════════════════════ */
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h) - 56px);
+  min-height: 500px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+
+.chat-msg { display: flex; gap: 12px; max-width: 85%; }
+.chat-msg.user { flex-direction: row-reverse; margin-left: auto; }
+
+.chat-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ai-avatar { background: linear-gradient(135deg, var(--neon), var(--neon2)); }
+.user-av { background: linear-gradient(135deg, var(--neon2), var(--neon3)); font-weight: 700; font-size: 14px; }
+
+.chat-bubble {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.chat-msg.user .chat-bubble {
+  background: rgba(123,108,255,0.12);
+  border-color: rgba(123,108,255,0.2);
+  color: var(--text);
+}
+
+.chat-time { font-size: 10px; color: var(--text3); font-family: var(--font-mono); margin-top: 5px; }
+
+.typing-indicator { display: flex; gap: 4px; padding: 4px 0; }
+.typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon); animation: typing 1.4s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%,80%,100% { transform: scale(1); opacity: 0.4; } 40% { transform: scale(1.3); opacity: 1; } }
+
+.chat-suggestions {
+  display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 20px;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.chat-suggestion {
+  padding: 7px 14px;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-display);
+}
+.chat-suggestion:hover { border-color: var(--neon2); color: var(--neon2); }
+
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 12px 20px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.chat-input:focus { border-color: var(--neon2); }
+
+.chat-send {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--neon2), var(--neon));
+  border: none;
+  border-radius: 50%;
+  color: var(--void);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.chat-send:hover { transform: scale(1.08); box-shadow: var(--glow-purple); }
+
+/* ═══════════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════════ */
+.quiz-container { max-width: 740px; margin: 0 auto; }
+
+.quiz-progress-bar {
+  height: 4px;
+  background: var(--deep);
+  border-radius: 2px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.quiz-fill { height: 100%; background: linear-gradient(90deg, var(--neon2), var(--neon)); border-radius: 2px; transition: width 0.5s ease; }
+
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  animation: fadeInUp 0.4s ease;
+}
+
+.quiz-q-num { font-size: 12px; font-family: var(--font-mono); color: var(--neon2); margin-bottom: 12px; }
+.quiz-question { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 28px; line-height: 1.4; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  background: var(--deep);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 15px;
+}
+.quiz-option:hover { border-color: var(--neon2); background: rgba(123,108,255,0.05); }
+.quiz-option.selected { border-color: var(--neon2); background: rgba(123,108,255,0.1); color: var(--text); }
+.quiz-option.correct { border-color: var(--neon); background: rgba(74,240,196,0.08); color: var(--neon); }
+.quiz-option.wrong { border-color: var(--neon3); background: rgba(255,107,157,0.08); color: var(--neon3); }
+
+.opt-letter {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quiz-next {
+  margin-top: 20px;
+  padding: 13px 28px;
+  background: linear-gradient(135deg, var(--neon2), var(--neon));
+  border: none;
+  border-radius: 40px;
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  transition: all 0.3s ease;
+}
+.quiz-next.show { display: inline-block; }
+.quiz-next:hover { transform: translateY(-2px); box-shadow: var(--glow-neon); }
+
+.quiz-result {
+  text-align: center;
+  padding: 48px 32px;
+  display: none;
+}
+.quiz-result.show { display: block; animation: scaleIn 0.5s ease; }
+.result-ring {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(var(--neon) var(--score-deg, 0deg), var(--deep) 0deg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  position: relative;
+}
+.result-ring::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.result-score { position: relative; z-index: 1; font-size: 32px; font-weight: 800; }
+.result-label { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+.result-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+.result-xp { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: rgba(74,240,196,0.1); border: 1px solid rgba(74,240,196,0.3); border-radius: 20px; font-weight: 700; color: var(--neon); font-size: 16px; margin-bottom: 24px; }
+
+/* ═══════════════════════════════════════════
+   DOWNLOADS
+═══════════════════════════════════════════ */
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.download-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.download-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: rgba(74,240,196,0.15); }
+.download-card.locked { opacity: 0.7; }
+
+.dl-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 14px;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+.download-card:hover .dl-icon-wrap { transform: rotateX(-10deg) rotateY(15deg); }
+
+.dl-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+.dl-desc { font-size: 13px; color: var(--text2); margin-bottom: 14px; line-height: 1.6; }
+.dl-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+.dl-type { font-size: 10px; font-family: var(--font-mono); padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.dl-pdf { background: rgba(255,107,157,0.15); color: var(--neon3); }
+.dl-ppt { background: rgba(255,107,0,0.15); color: #ff6b00; }
+.dl-zip { background: rgba(255,209,102,0.15); color: var(--neon4); }
+.dl-pkg { background: rgba(123,108,255,0.15); color: var(--neon2); }
+.dl-epub { background: rgba(74,240,196,0.15); color: var(--neon); }
+.dl-size { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+
+.dl-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  border: none;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.dl-btn-free { background: rgba(74,240,196,0.12); color: var(--neon); border: 1px solid rgba(74,240,196,0.2); }
+.dl-btn-free:hover { background: rgba(74,240,196,0.2); }
+.dl-btn-locked { background: rgba(255,209,102,0.08); color: var(--neon4); border: 1px solid rgba(255,209,102,0.2); cursor: not-allowed; }
+.dl-lock-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(255,209,102,0.15);
+  border: 1px solid rgba(255,209,102,0.3);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--neon4);
+}
+
+/* ═══════════════════════════════════════════
+   PROFILE
+═══════════════════════════════════════════ */
+.profile-hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.profile-avatar-wrap { position: relative; flex-shrink: 0; }
+.profile-avatar {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon2), var(--neon3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  border: 3px solid rgba(123,108,255,0.3);
+}
+.profile-level-badge {
+  position: absolute;
+  bottom: -4px; right: -4px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon4), var(--neon3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+  border: 2px solid var(--card);
+}
+
+.profile-info { flex: 1; }
+.profile-name { font-size: 24px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 4px; }
+.profile-email { font-size: 13px; color: var(--text2); margin-bottom: 12px; font-family: var(--font-mono); }
+.profile-badges-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.profile-badge {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.profile-xp-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.profile-mini-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+.profile-mini-stat:hover { transform: translateY(-3px); }
+.pms-val { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--neon), var(--neon2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.pms-lbl { font-size: 11px; color: var(--text2); margin-top: 3px; font-family: var(--font-mono); }
+
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.achievement-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.achievement-item:hover { transform: translateY(-4px) scale(1.03); }
+.achievement-item.locked { opacity: 0.4; filter: grayscale(0.8); }
+.ach-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+.ach-name { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+.ach-desc { font-size: 10px; color: var(--text3); }
+
+/* ═══════════════════════════════════════════
+   PREMIUM
+═══════════════════════════════════════════ */
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.plan-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  position: relative;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.plan-card.featured {
+  border-color: var(--neon2);
+  background: linear-gradient(135deg, rgba(123,108,255,0.08), var(--card));
+  box-shadow: var(--glow-purple);
+  transform: scale(1.03);
+}
+.plan-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--neon2);
+  color: var(--void);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.plan-name { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.plan-price { font-size: 48px; font-weight: 800; letter-spacing: -3px; margin-bottom: 4px; }
+.plan-price span { font-size: 18px; color: var(--text2); }
+.plan-period { font-size: 12px; color: var(--text3); font-family: var(--font-mono); margin-bottom: 24px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; text-align: left; }
+.plan-feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text2); }
+.plan-feature .check { color: var(--neon); font-size: 16px; }
+.plan-feature .x { color: var(--text3); font-size: 16px; }
+.plan-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 40px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.plan-btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text2); }
+.plan-btn-outline:hover { border-color: var(--neon2); color: var(--text); }
+.plan-btn-filled { background: linear-gradient(135deg, var(--neon2), var(--neon)); border: none; color: var(--void); }
+.plan-btn-filled:hover { transform: translateY(-2px); box-shadow: var(--glow-purple); }
+
+/* ═══════════════════════════════════════════
+   ADMIN
+═══════════════════════════════════════════ */
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:900px){ .admin-grid { grid-template-columns: 1fr; } }
+
+.admin-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.admin-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { padding: 10px 16px; font-size: 11px; font-family: var(--font-mono); color: var(--text3); text-align: left; border-bottom: 1px solid var(--border); letter-spacing: 1px; }
+.admin-table td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--border2); }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.role-select {
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: var(--text);
+  font-size: 12px;
+  font-family: var(--font-display);
+  cursor: pointer;
+  outline: none;
+}
+
+.admin-form { padding: 20px; }
+.admin-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-submit {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--neon), var(--neon2));
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 12px;
+}
+.admin-submit:hover { transform: translateY(-2px); box-shadow: var(--glow-neon); }
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  padding: 14px 20px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  box-shadow: var(--shadow-card);
+  animation: slideInLeft 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  border-left: 3px solid var(--neon);
+}
+.toast.success { border-left-color: var(--neon); }
+.toast.error { border-left-color: var(--neon3); }
+.toast.info { border-left-color: var(--neon2); }
+.toast.warning { border-left-color: var(--neon4); }
+
+/* ═══════════════════════════════════════════
+   MOBILE SIDEBAR TOGGLE
+═══════════════════════════════════════════ */
+.menu-toggle {
+  display: none;
+  width: 36px; height: 36px;
+  align-items: center; justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 99;
+}
+
+@media(max-width: 960px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-260px); width: 260px; }
+  .sidebar.open { transform: translateX(0); }
+  .menu-toggle { display: flex; }
+  .sidebar-overlay.open { display: block; }
+  .topbar-search { min-width: 180px; }
+  .lesson-layout { grid-template-columns: 1fr; }
+  .features-section { padding: 60px 20px; }
+  .hero { padding: 60px 24px; }
+  .hero-stats { gap: 28px; }
+}
+
+@media(max-width: 640px) {
+  .page-content { padding: 16px; }
+  .topbar { padding: 0 16px; }
+  .topbar-search { display: none; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .profile-hero { flex-direction: column; text-align: center; }
+  .profile-badges-row { justify-content: center; }
+  .premium-grid { grid-template-columns: 1fr; }
+  .plan-card.featured { transform: none; }
+  .hero-title { font-size: 44px; letter-spacing: -2px; }
+  .downloads-grid { grid-template-columns: 1fr; }
+  .achievements-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<canvas id="cosmos"></canvas>
+<div class="toast-container" id="toastContainer"></div>
+
+<div id="app">
+<!-- ═══════════ LANDING ═══════════ -->
+<div id="landingPage" class="landing-page visible">
+  <div class="hero">
+    <div class="hero-eyebrow">🚀 Yeni nəsil təhsil platformu</div>
+    <h1 class="hero-title">
+      <span class="line1">Biliklərin</span>
+      <span class="line2">Kənarı Yoxdur</span>
+    </h1>
+    <p class="hero-sub">EduVerse ilə kəmiyyət, proqramlaşdırma, fizika və daha çoxunu — AI köməkçi, interaktiv dərslər və real-time quiz sistemi ilə öyrən.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="openAuth('register')">Pulsuz Başla →</button>
+      <button class="btn-secondary" onclick="openAuth('login')">Daxil Ol</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val" data-target="12400" data-suffix="+">0</span>
+        <span class="hero-stat-label">Tələbə</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val" data-target="840" data-suffix="+">0</span>
+        <span class="hero-stat-label">Dərs</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val" data-target="98" data-suffix="%">0</span>
+        <span class="hero-stat-label">Razılıq</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-tag">Niyə EduVerse?</div>
+      <h2 class="section-title">Fərqli Bir Platforma</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-neon">🧠</div>
+        <div class="feature-title">AI Dərs Köməkçisi</div>
+        <div class="feature-desc">Hər sualınıza dərhal cavab verən, izah edən, nümunə göstərən AI müəllim.</div>
+      </div>
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-purple">📐</div>
+        <div class="feature-title">Geniş Dərs Məzmunu</div>
+        <div class="feature-desc">Hər dərs: formula izahı, nümunəli suallar, kod blokları, addım-addım həll.</div>
+      </div>
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-pink">🏆</div>
+        <div class="feature-title">XP & Nailiyyətlər</div>
+        <div class="feature-desc">Dərs bitirdikdə XP qazanın, liderlik cədvəlini fəth edin, badgelər toplayın.</div>
+      </div>
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-amber">⬇️</div>
+        <div class="feature-title">Material Yükləmə</div>
+        <div class="feature-desc">PDF, PPT, kod paketləri — hamısını yükləyin, oflayn öyrənin.</div>
+      </div>
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-blue">⚡</div>
+        <div class="feature-title">Adaptiv Quiz</div>
+        <div class="feature-desc">Biliklərinizi test edin, nəticənizi görün, zəif tərəflərinizi gücləndin.</div>
+      </div>
+      <div class="feature-card" onmousemove="tilt3d(this,event)" onmouseleave="resetTilt(this)">
+        <div class="feature-icon-wrap fi-green">📊</div>
+        <div class="feature-title">Tərəqqi İzləmə</div>
+        <div class="feature-desc">Gündəlik streak, ümumi tərəqqi, mövzu üzrə analiz — hər şey bir yerdə.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ AUTH MODAL ═══════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Daxil Ol</button>
+      <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Qeydiyyat</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Şifrə</label>
+        <input type="password" class="form-input" id="loginPwd" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" onclick="doLogin()">Daxil Ol</button>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Ad Soyad</label>
+        <input type="text" class="form-input" id="regName" placeholder="Adınız">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="regEmail" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Şifrə</label>
+        <input type="password" class="form-input" id="regPwd" placeholder="Ən az 6 simvol">
+      </div>
+      <button class="auth-btn" onclick="doRegister()">Qeydiyyatdan Keç</button>
+    </div>
+
+    <div class="demo-accounts">
+      <div class="demo-label">— Demo Hesablar —</div>
+      <div class="demo-grid">
+        <div class="demo-btn" onclick="quickLogin('admin')"><strong>🛡 Admin</strong>admin@edu.az</div>
+        <div class="demo-btn" onclick="quickLogin('premium')"><strong>⭐ Premium</strong>premium@edu.az</div>
+        <div class="demo-btn" onclick="quickLogin('free')"><strong>🆓 Pulsuz</strong>ali@edu.az</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div class="app-layout" id="mainApp" style="display:none">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌌</div>
+      <div class="logo-text">
+        <strong>EduVerse</strong>
+        <span>v2.0 NEXUS</span>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">İstifadəçi</div>
+        <span class="user-role" id="sidebarRole">free</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Əsas</div>
+      <div class="nav-item active" onclick="navigate('dashboard')">
+        <div class="nav-icon">🏠</div> Dashboard
+      </div>
+      <div class="nav-item" onclick="navigate('subjects')">
+        <div class="nav-icon">📚</div> Dərslər
+        <span class="nav-badge">5</span>
+      </div>
+      <div class="nav-section">Alətlər</div>
+      <div class="nav-item" onclick="navigate('ai')">
+        <div class="nav-icon">🤖</div> AI Köməkçi
+      </div>
+      <div class="nav-item" onclick="navigate('quiz')">
+        <div class="nav-icon">⚡</div> Quiz
+      </div>
+      <div class="nav-item" onclick="navigate('downloads')">
+        <div class="nav-icon">📥</div> Materiallar
+      </div>
+      <div class="nav-section">Hesab</div>
+      <div class="nav-item" onclick="navigate('profile')">
+        <div class="nav-icon">👤</div> Profil
+      </div>
+      <div class="nav-item" onclick="navigate('premium')">
+        <div class="nav-icon">⭐</div> Premium
+      </div>
+      <div class="nav-item admin-only" id="adminNav" onclick="navigate('admin')" style="display:none">
+        <div class="nav-icon">🛡</div> Admin Panel
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="sidebar-btn" onclick="navigate('premium')">⭐ Upgrade</button>
+      <button class="sidebar-btn danger" onclick="doLogout()">Çıxış</button>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleMobileSidebar()">☰</button>
+      <div class="topbar-breadcrumb">
+        <span id="breadcrumb" class="current">Dashboard</span>
+      </div>
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Dərs, mövzu axtar..." id="searchInput" oninput="handleSearch(this.value)">
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="navigate('quiz')" title="Quiz">⚡</button>
+        <button class="topbar-btn" onclick="navigate('downloads')" title="Yüklə">📥</button>
+        <button class="topbar-btn" title="Bildirişlər">
+          🔔
+          <div class="notif-dot"></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page-section visible">
+        <div class="page-title" id="dashGreeting">Xoş gəlmisiniz 👋</div>
+        <div class="page-subtitle">Öyrənməyə davam edin — bugünkü hədəfiniz sizi gözləyir.</div>
+
+        <div class="xp-bar-wrap">
+          <div class="xp-info">
+            <div class="xp-label">Tərəqqi <span id="xpVal">1,240 / 2,000 XP</span></div>
+            <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:62%"></div></div>
+          </div>
+          <div class="xp-level"><div class="xp-level-num" id="levelNum">7</div><div class="xp-level-lbl">SEVİYYƏ</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card c1">
+            <div class="stat-card-header">
+              <div class="stat-icon-3d fi-neon">📚</div>
+              <span class="stat-change">+3 bu həftə</span>
+            </div>
+            <div class="stat-val" id="dstat1">24</div>
+            <div class="stat-lbl">Tamamlanan Dərs</div>
+          </div>
+          <div class="stat-card c2">
+            <div class="stat-card-header">
+              <div class="stat-icon-3d fi-purple">🔥</div>
+              <span class="stat-change" style="background:rgba(123,108,255,0.1);color:var(--neon2)">Davam edir</span>
+            </div>
+            <div class="stat-val">7</div>
+            <div class="stat-lbl">Günlük Streak</div>
+          </div>
+          <div class="stat-card c3">
+            <div class="stat-card-header">
+              <div class="stat-icon-3d fi-pink">⭐</div>
+              <span class="stat-change" style="background:rgba(255,107,157,0.1);color:var(--neon3)">Top 12%</span>
+            </div>
+            <div class="stat-val">1,240</div>
+            <div class="stat-lbl">Ümumi XP</div>
+          </div>
+          <div class="stat-card c4">
+            <div class="stat-card-header">
+              <div class="stat-icon-3d fi-amber">🏆</div>
+              <span class="stat-change" style="background:rgba(255,209,102,0.1);color:var(--neon4)">8 badge</span>
+            </div>
+            <div class="stat-val">85%</div>
+            <div class="stat-lbl">Orta Quiz Nəticəsi</div>
+          </div>
+        </div>
+
+        <div class="page-title" style="font-size:20px;margin-bottom:16px">Fənlər</div>
+        <div class="subjects-grid" id="dashSubjects"></div>
+      </div>
+
+      <!-- SUBJECTS -->
+      <div id="page-subjects" class="page-section">
+        <div id="subjects-view">
+          <div class="page-title">Bütün Fənlər</div>
+          <div class="page-subtitle">Mövzu seçin, dərsə başlayın</div>
+          <div class="subjects-grid" id="allSubjects"></div>
+        </div>
+        <div id="topics-view" style="display:none">
+          <button class="back-btn" onclick="showSubjectsView()">← Fənlərə qayıt</button>
+          <div class="page-title" id="topicSubjectName"></div>
+          <div class="page-subtitle" id="topicSubjectDesc"></div>
+          <div class="topics-list" id="topicsList"></div>
+        </div>
+      </div>
+
+      <!-- LESSON -->
+      <div id="page-lesson" class="page-section">
+        <button class="back-btn" onclick="backFromLesson()">← Mövzulara qayıt</button>
+        <div class="lesson-layout">
+          <div class="lesson-main">
+            <div class="lesson-hero">
+              <div class="lesson-tag-row" id="lessonTags"></div>
+              <div class="lesson-title" id="lessonTitle">Dərs başlığı</div>
+              <div class="lesson-desc" id="lessonDesc"></div>
+            </div>
+            <div class="lesson-body" id="lessonBody"></div>
+          </div>
+          <div class="lesson-sidebar">
+            <div class="lesson-sidebar-card">
+              <div class="lsc-title"><span>📋</span> Mövzular</div>
+              <div class="chapter-list" id="chapterList"></div>
+            </div>
+            <div class="lesson-sidebar-card">
+              <div class="lsc-title"><span>⏱</span> Oxuma Vaxtı</div>
+              <div style="font-size:24px;font-weight:800;color:var(--neon)" id="readTime">12 dəq</div>
+            </div>
+            <div class="lesson-sidebar-card">
+              <div class="lsc-title"><span>💎</span> XP Mükafatı</div>
+              <div style="font-size:24px;font-weight:800;color:var(--neon4)" id="lessonXP">+80 XP</div>
+            </div>
+            <button class="complete-btn" onclick="completeLesson()">✓ Dərsi Tamamla</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI CHAT -->
+      <div id="page-ai" class="page-section">
+        <div class="page-title">AI Köməkçi 🤖</div>
+        <div class="page-subtitle">Hər sualınızı soruşun — dərhal cavab alın</div>
+        <div class="chat-layout">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg">
+              <div class="chat-avatar ai-avatar">🤖</div>
+              <div>
+                <div class="chat-bubble">Salam! Mən EduVerse AI köməkçisiyəm. Riyaziyyat, proqramlaşdırma, fizika — istənilən mövzuda suallarınızı soruşa bilərsiniz. Necə kömək edə bilərəm? 😊</div>
+                <div class="chat-time">Hal-hazır</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">Matris vurması nədir?</div>
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">Zəncir qaydası izah et</div>
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">QuickSort necə işləyir?</div>
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">Big O notasiyası nədir?</div>
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">İnteqral nədir?</div>
+            <div class="chat-suggestion" onclick="sendSuggestion(this)">Normal paylanma izah et</div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Sualınızı yazın..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="page-quiz" class="page-section">
+        <div class="page-title">Quiz Meydanı ⚡</div>
+        <div class="page-subtitle">Biliklərinizi sınayın, XP qazanın</div>
+        <div class="quiz-container">
+          <div class="quiz-progress-bar"><div class="quiz-fill" id="quizFill" style="width:0%"></div></div>
+          <div id="quizCard" class="quiz-card">
+            <div class="quiz-q-num" id="quizQNum">Sual 1 / 6</div>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Növbəti Sual →</button>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <div class="result-ring"><div class="result-score" id="resultScore">0/6</div></div>
+            <div class="result-label" id="resultLabel">Əla!</div>
+            <div class="result-sub" id="resultSub"></div>
+            <div class="result-xp" id="resultXP">🏆 +120 XP Qazandınız!</div>
+            <button class="btn-primary" onclick="restartQuiz()">Yenidən Başla</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOWNLOADS -->
+      <div id="page-downloads" class="page-section">
+        <div class="page-title">Materiallar 📥</div>
+        <div class="page-subtitle">Dərs materiallarını yükləyin, oflayn öyrənin</div>
+        <div class="downloads-grid" id="downloadsGrid"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="page-profile" class="page-section">
+        <div class="page-title">Profilim 👤</div>
+        <div class="page-subtitle">Nailiyyətləriniz, tərəqqiniz, statistikanız</div>
+        <div class="profile-hero">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <div class="profile-level-badge" id="profileLevel">7</div>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name" id="profileName">İstifadəçi Adı</div>
+            <div class="profile-email" id="profileEmail">email@edu.az</div>
+            <div class="profile-badges-row" id="profileBadges"></div>
+          </div>
+        </div>
+        <div class="profile-xp-section">
+          <div class="profile-mini-stat"><div class="pms-val">24</div><div class="pms-lbl">DƏRS</div></div>
+          <div class="profile-mini-stat"><div class="pms-val">1,240</div><div class="pms-lbl">XP</div></div>
+          <div class="profile-mini-stat"><div class="pms-val">7</div><div class="pms-lbl">STREAK</div></div>
+          <div class="profile-mini-stat"><div class="pms-val">8</div><div class="pms-lbl">BADGE</div></div>
+          <div class="profile-mini-stat"><div class="pms-val">85%</div><div class="pms-lbl">ORTA QUIZ</div></div>
+        </div>
+        <div class="page-title" style="font-size:18px;margin-bottom:16px">Nailiyyətlər</div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div id="page-premium" class="page-section">
+        <div class="page-title" style="text-align:center">Premium Planlar ⭐</div>
+        <div class="page-subtitle" style="text-align:center;margin-bottom:40px">Öyrənmənizi növbəti səviyyəyə aparın</div>
+        <div class="premium-grid">
+          <div class="plan-card">
+            <div class="plan-name">Pulsuz</div>
+            <div class="plan-price">$0</div>
+            <div class="plan-period">Həmişəlik pulsuz</div>
+            <ul class="plan-features">
+              <li class="plan-feature"><span class="check">✓</span> 5 dərs/gün</li>
+              <li class="plan-feature"><span class="check">✓</span> AI köməkçi (10 sorğu/gün)</li>
+              <li class="plan-feature"><span class="check">✓</span> Əsas quiz</li>
+              <li class="plan-feature"><span class="x">✗</span> Premium dərslər</li>
+              <li class="plan-feature"><span class="x">✗</span> Material yükləmə</li>
+              <li class="plan-feature"><span class="x">✗</span> Sertifikat</li>
+            </ul>
+            <button class="plan-btn plan-btn-outline" onclick="showToast('Artıq Pulsuz plandındasınız','info')">Hazırki Plan</button>
+          </div>
+          <div class="plan-card featured">
+            <div class="plan-tag">🔥 Ən Populyar</div>
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">$9<span>/ay</span></div>
+            <div class="plan-period">İllik ödənişdə $72/il (33% endirim)</div>
+            <ul class="plan-features">
+              <li class="plan-feature"><span class="check">✓</span> Limitsiz dərs</li>
+              <li class="plan-feature"><span class="check">✓</span> AI köməkçi (limitsiz)</li>
+              <li class="plan-feature"><span class="check">✓</span> Bütün quizlər</li>
+              <li class="plan-feature"><span class="check">✓</span> Premium dərslər</li>
+              <li class="plan-feature"><span class="check">✓</span> Material yükləmə</li>
+              <li class="plan-feature"><span class="check">✓</span> Rəsmi Sertifikat</li>
+            </ul>
+            <button class="plan-btn plan-btn-filled" onclick="showToast('Demo rejimdə ödəniş aktiv deyil 😊','info')">Premium Ol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div id="page-admin" class="page-section">
+        <div class="page-title">Admin Panel 🛡</div>
+        <div class="page-subtitle">İstifadəçilər, dərslər, statistika</div>
+        <div class="stats-grid" style="margin-bottom:24px">
+          <div class="stat-card c1"><div class="stat-card-header"><div class="stat-icon-3d fi-neon">👥</div></div><div class="stat-val">3</div><div class="stat-lbl">İstifadəçi</div></div>
+          <div class="stat-card c2"><div class="stat-card-header"><div class="stat-icon-3d fi-purple">📚</div></div><div class="stat-val">5</div><div class="stat-lbl">Fənn</div></div>
+          <div class="stat-card c3"><div class="stat-card-header"><div class="stat-icon-3d fi-pink">📝</div></div><div class="stat-val">42</div><div class="stat-lbl">Dərs</div></div>
+          <div class="stat-card c4"><div class="stat-card-header"><div class="stat-icon-3d fi-amber">📥</div></div><div class="stat-val">186</div><div class="stat-lbl">Yükləmə</div></div>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-card">
+            <div class="admin-card-header">👥 İstifadəçilər</div>
+            <table class="admin-table">
+              <thead><tr><th>Ad</th><th>Email</th><th>Rol</th></tr></thead>
+              <tbody id="adminUserTable"></tbody>
+            </table>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">➕ Yeni Fənn</div>
+            <div class="admin-form">
+              <div class="form-group"><label class="form-label">Fənn Adı</label><input class="form-input" id="newSubjName" placeholder="Məs: Kimya"></div>
+              <div class="form-group"><label class="form-label">İkon (emoji)</label><input class="form-input" id="newSubjIcon" placeholder="⚗️"></div>
+              <div class="form-group"><label class="form-label">Açıqlama</label><input class="form-input" id="newSubjDesc" placeholder="Fənn haqqında qısa məlumat"></div>
+              <button class="admin-submit" onclick="addSubject()">➕ Əlavə Et</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /app-layout -->
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════════
+// COSMOS CANVAS
+// ═══════════════════════════════════════════
+(function(){
+  const c = document.getElementById('cosmos');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [], nebulas = [];
+  let mouse = {x: 0, y: 0};
+
+  function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  for(let i=0;i<220;i++){
+    stars.push({
+      x: Math.random(), y: Math.random(),
+      size: Math.random()*1.8+0.2,
+      speed: Math.random()*0.0003+0.00005,
+      opacity: Math.random()*0.7+0.3,
+      hue: [185,260,320,45][Math.floor(Math.random()*4)]
+    });
+  }
+
+  for(let i=0;i<6;i++){
+    nebulas.push({
+      x: Math.random(), y: Math.random(),
+      r: Math.random()*300+150,
+      hue: [185,260,320,45][i%4],
+      opacity: 0.04+Math.random()*0.03
+    });
+  }
+
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // nebula glow
+    nebulas.forEach(n => {
+      const grd = ctx.createRadialGradient(n.x*W,n.y*H,0,n.x*W,n.y*H,n.r);
+      grd.addColorStop(0, `hsla(${n.hue},80%,65%,${n.opacity})`);
+      grd.addColorStop(1, 'transparent');
+      ctx.fillStyle = grd;
+      ctx.fillRect(0,0,W,H);
+    });
+
+    // mouse glow
+    const mg = ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,200);
+    mg.addColorStop(0,'rgba(74,240,196,0.04)');
+    mg.addColorStop(1,'transparent');
+    ctx.fillStyle = mg;
+    ctx.fillRect(0,0,W,H);
+
+    // stars
+    stars.forEach(s => {
+      s.y -= s.speed;
+      if(s.y < 0) { s.y = 1; s.x = Math.random(); }
+      const pulse = (Math.sin(t*0.02 + s.x*10) * 0.3 + 0.7);
+      ctx.beginPath();
+      ctx.arc(s.x*W, s.y*H, s.size * pulse, 0, Math.PI*2);
+      ctx.fillStyle = `hsla(${s.hue},80%,80%,${s.opacity*pulse})`;
+      ctx.fill();
+    });
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const USERS = [
+  {id:1, name:'Admin Rəhimov', email:'admin@edu.az', password:'admin123', role:'admin', xp:4200, level:15, streak:21, lessons:87},
+  {id:2, name:'Aytən Əliyeva', email:'premium@edu.az', password:'prem123', role:'premium', xp:2850, level:11, streak:14, lessons:56},
+  {id:3, name:'Əli Hüseynov', email:'ali@edu.az', password:'free123', role:'free', xp:1240, level:7, streak:7, lessons:24}
+];
+
+const SUBJECTS = [
+  { id:1, name:'Xətti Cəbr', icon:'📐', color:'c1', desc:'Matris, vektor, sistem — riyaziyyatın əsasları', topics:6, lessons:24,
+    topics_list:[
+      {id:101, name:'Matris Əməliyyatları', lessons:[
+        {id:1001, name:'Matris nədir?', dur:'8 dəq', premium:false},
+        {id:1002, name:'Matris Vurması', dur:'14 dəq', premium:false},
+        {id:1003, name:'Determinant', dur:'12 dəq', premium:true},
+        {id:1004, name:'Tərs Matris', dur:'16 dəq', premium:true}
+      ]},
+      {id:102, name:'Vektorlar', lessons:[
+        {id:1005, name:'Vektor anlayışı', dur:'7 dəq', premium:false},
+        {id:1006, name:'Skalyar Hasil', dur:'10 dəq', premium:false},
+        {id:1007, name:'Vektor Hasil', dur:'12 dəq', premium:true}
+      ]},
+      {id:103, name:'Xətti Sistemlər', lessons:[
+        {id:1008, name:'Gauss Eliminasiyası', dur:'18 dəq', premium:true},
+        {id:1009, name:'LU Parçalanması', dur:'20 dəq', premium:true}
+      ]}
+    ]
+  },
+  { id:2, name:'Diferensial Hesab', icon:'∫', color:'c2', desc:'Törəmə, inteqral, limitlər — analiz dünyası', topics:5, lessons:20,
+    topics_list:[
+      {id:201, name:'Törəmə', lessons:[
+        {id:2001, name:'Limit anlayışı', dur:'9 dəq', premium:false},
+        {id:2002, name:'Zəncir Qaydası', dur:'13 dəq', premium:false},
+        {id:2003, name:'Qismən Törəmə', dur:'15 dəq', premium:true}
+      ]},
+      {id:202, name:'İnteqral', lessons:[
+        {id:2004, name:'Müəyyən İnteqral', dur:'16 dəq', premium:false},
+        {id:2005, name:'Cüzlərə vurmaqla inteqral', dur:'18 dəq', premium:true}
+      ]}
+    ]
+  },
+  { id:3, name:'Proqramlaşdırma', icon:'💻', color:'c3', desc:'Alqoritmlər, verilənlər strukturu, kod', topics:7, lessons:28,
+    topics_list:[
+      {id:301, name:'Alqoritmlər', lessons:[
+        {id:3001, name:'QuickSort', dur:'16 dəq', premium:false},
+        {id:3002, name:'Merge Sort', dur:'14 dəq', premium:false},
+        {id:3003, name:'Binary Search', dur:'10 dəq', premium:false}
+      ]},
+      {id:302, name:'Verilənlər Strukturu', lessons:[
+        {id:3004, name:'Linked List', dur:'12 dəq', premium:false},
+        {id:3005, name:'Stack & Queue', dur:'11 dəq', premium:false},
+        {id:3006, name:'Hash Table', dur:'15 dəq', premium:true}
+      ]},
+      {id:303, name:'Dinamik Proqramlaşdırma', lessons:[
+        {id:3007, name:'Memoizasiya', dur:'17 dəq', premium:true},
+        {id:3008, name:'Fibonacci DP', dur:'12 dəq', premium:true}
+      ]}
+    ]
+  },
+  { id:4, name:'Fizika', icon:'⚛️', color:'c4', desc:'Mexanika, elektrik, kvant fizikası', topics:5, lessons:18,
+    topics_list:[
+      {id:401, name:'Mexanika', lessons:[
+        {id:4001, name:'Nyuton Qanunları', dur:'11 dəq', premium:false},
+        {id:4002, name:'Enerji Mühafizəsi', dur:'13 dəq', premium:false}
+      ]},
+      {id:402, name:'Elektromaqnetizm', lessons:[
+        {id:4003, name:'Kulum Qanunu', dur:'10 dəq', premium:false},
+        {id:4004, name:'Maxwell Tənlikləri', dur:'20 dəq', premium:true}
+      ]}
+    ]
+  },
+  { id:5, name:'Statistika', icon:'📊', color:'c5', desc:'Ehtimal, paylanma, hipotez yoxlaması', topics:4, lessons:16,
+    topics_list:[
+      {id:501, name:'Ehtimal Nəzəriyyəsi', lessons:[
+        {id:5001, name:'Ehtimal anlayışı', dur:'9 dəq', premium:false},
+        {id:5002, name:'Bayes Teoremi', dur:'14 dəq', premium:false},
+        {id:5003, name:'Normal Paylanma', dur:'15 dəq', premium:true}
+      ]},
+      {id:502, name:'Hipotez Yoxlaması', lessons:[
+        {id:5004, name:'p-dəyər', dur:'12 dəq', premium:true}
+      ]}
+    ]
+  }
+];
+
+const LESSON_CONTENT = {
+  1002: {
+    title: 'Matris Vurması',
+    desc: 'İki matrisin hasili — sıra sayı, sütun sayı uyğunluğu tələbi, element-by-element hesablama.',
+    readTime: '14 dəq', xp: '+80 XP',
+    tags: ['Xətti Cəbr','Matris Əməliyyatları','14 dəq'],
+    chapters: ['Giriş','Ölçü şərti','Hesablama alqoritmi','Nümunə','Tətbiqlər'],
+    content: `
+<div class="content-block">
+  <div class="cb-title">Matris Vurmasına Giriş</div>
+  <div class="cb-text">Matris vurması riyaziyyatın ən vacib əməliyyatlarından biridir. Süni intellekt, kompüter qrafikası, kriptoqrafiya — hamısında matris vurması istifadə olunur. Bu dərsdə matris vurmasını addım-addım öyrənəcəyik.</div>
+  <div class="insight-box info"><div class="insight-icon">ℹ️</div><div class="insight-content"><strong>Vacib məlumat</strong>A×B vurması üçün A-nın sütun sayı B-nin sıra sayına bərabər olmalıdır: A(m×k) × B(k×n) = C(m×n).</div></div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Ölçü Şərti</div>
+  <div class="cb-text">Yalnız uyğun ölçülü matrislər vurula bilər. Nəticə matrisin ölçüsü birinci matrisin sıra sayı × ikinci matrisin sütun sayıdır.</div>
+  <div class="formula-box">
+    <span class="formula">C[i][j] = Σ A[i][k] × B[k][j]</span>
+    <div class="formula-note">k — 0-dan (ümumi ölçü - 1)-ə qədər dəyişir. Hər element sıra ilə sütunun skalyar hasilidir.</div>
+  </div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Hesablama Alqoritmi — Addım-addım</div>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-text">Matrislərin ölçüsünü yoxla: A(m×k), B(k×n) — k-lar eyni olmalıdır.</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-text">Nəticə matrisi C(m×n) üçün yer ayır — hamısı 0 ilə doldur.</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-text">Hər sıra i üçün: hər sütun j üçün: k-lar üzərindən A[i][k]×B[k][j] cəmlə.</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-text">C[i][j]-ni bu cəmlə bərabər qoy. Bütün i,j üçün təkrarla.</div></li>
+    <li class="step-item"><div class="step-num">5</div><div class="step-text">Nəticə matrisini C-ni qaytar.</div></li>
+  </ul>
+</div>
+<div class="content-block">
+  <div class="cb-title">Python Kodu ilə Nümunə</div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">📋 Kopyala</button></div>
+    <div class="code-body"><pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># 2×3 matris</span>
+A = np.array([[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>],
+              [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]])
+
+<span class="cm"># 3×2 matris</span>
+B = np.array([[<span class="num">7</span>, <span class="num">8</span>],
+              [<span class="num">9</span>, <span class="num">10</span>],
+              [<span class="num">11</span>, <span class="num">12</span>]])
+
+<span class="cm"># Matris vurması</span>
+C = np.<span class="fn">dot</span>(A, B)
+<span class="cm"># Nəticə: [[58, 64], [139, 154]] — 2×2 matris</span>
+
+<span class="cm"># Manuel hesab</span>
+<span class="kw">def</span> <span class="fn">matrix_mult</span>(A, B):
+    m, k = <span class="fn">len</span>(A), <span class="fn">len</span>(A[<span class="num">0</span>])
+    n = <span class="fn">len</span>(B[<span class="num">0</span>])
+    C = [[<span class="num">0</span>]*n <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(m)]
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(m):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(n):
+            <span class="kw">for</span> l <span class="kw">in</span> <span class="fn">range</span>(k):
+                C[i][j] += A[i][l] * B[l][j]
+    <span class="kw">return</span> C</pre></div>
+  </div>
+  <div class="insight-box warn"><div class="insight-icon">⚠️</div><div class="insight-content"><strong>Mühüm qeyd</strong>Matris vurması kommutativ deyil: A×B ≠ B×A. Bu fərq praktiki hesablamalarda çox vacibdir!</div></div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Real Dünya Tətbiqləri</div>
+  <div class="cb-text">Matris vurması praktiki olaraq hər yerdə istifadə olunur:</div>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">🧠</div><div class="step-text"><strong>Neyron Şəbəkələri:</strong> Hər qat öncəki aktivasiyaları çəki matrisi ilə vurur. GPT kimi modellərin əsası matris vurmasıdır.</div></li>
+    <li class="step-item"><div class="step-num">🎮</div><div class="step-text"><strong>Kompüter Qrafikası:</strong> 3D obyektləri döndürmək, miqyaslamaq, proeksiya etmək — hamısı matris transformasiyalarıdır.</div></li>
+    <li class="step-item"><div class="step-num">🔐</div><div class="step-text"><strong>Kriptoqrafiya:</strong> Çoxlu şifrələmə alqoritmi Hill Cipher kimi matris əməliyyatlarına əsaslanır.</div></li>
+  </ul>
+  <div class="insight-box tip"><div class="insight-icon">💡</div><div class="insight-content"><strong>Performans ipucu</strong>Naiv alqoritm O(n³) mürəkkəbliyindədir. Strassen alqoritmi O(n^2.807) ilə daha sürətlidir. Böyük matrislərdə NumPy C-BLAS kitabxanasını istifadə edir.</div></div>
+</div>`
+  },
+  2002: {
+    title: 'Zəncir Qaydası (Chain Rule)',
+    desc: 'Mürəkkəb funksiyaların törəməsi — differensial hesabın ən güclü aləti.',
+    readTime: '13 dəq', xp: '+75 XP',
+    tags: ['Diferensial Hesab','Törəmə','13 dəq'],
+    chapters: ['Anlayış','Riyazi ifadə','Nümunələr','Çoxqatlı zəncir','Tətbiqlər'],
+    content: `
+<div class="content-block">
+  <div class="cb-title">Zəncir Qaydası Nədir?</div>
+  <div class="cb-text">Zəncir qaydası (chain rule) mürəkkəb funksiyaların — yəni funksiyaların funksiyasının — törəməsini hesablamaq üçün istifadə edilən teorem. Differensial hesabın ən mühüm qaydalarından biridir.</div>
+  <div class="insight-box info"><div class="insight-icon">ℹ️</div><div class="insight-content"><strong>Sadə sözlə</strong>Əgər y = f(g(x)) olarsa, y-nin x-ə görə törəməsi "xarici funksiyanın daxili funksiyadakı törəməsi" × "daxili funksiyanın törəməsidir".</div></div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Riyazi İfadə</div>
+  <div class="formula-box">
+    <span class="formula">dy/dx = (dy/du) × (du/dx)</span>
+    <div class="formula-note">burada y = f(u), u = g(x). Başqa formada: [f(g(x))]' = f'(g(x)) · g'(x)</div>
+  </div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Addım-addım Nümunə</div>
+  <div class="cb-text">y = sin(x²) funksiyasının törəməsini tapaq:</div>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-text">Xarici funksiya: f(u) = sin(u), daxili: g(x) = x²</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-text">Xarici funksiyanın törəməsi: f'(u) = cos(u)</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-text">Daxili funksiyanın törəməsi: g'(x) = 2x</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-text">Zəncir qaydası: dy/dx = cos(x²) · 2x = 2x·cos(x²)</div></li>
+  </ul>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — SymPy</span><button class="code-copy" onclick="copyCode(this)">📋 Kopyala</button></div>
+    <div class="code-body"><pre><span class="kw">from</span> sympy <span class="kw">import</span> symbols, sin, diff, cos
+
+x = <span class="fn">symbols</span>(<span class="str">'x'</span>)
+y = <span class="fn">sin</span>(x**<span class="num">2</span>)
+
+dy_dx = <span class="fn">diff</span>(y, x)
+<span class="fn">print</span>(dy_dx)  <span class="cm"># 2*x*cos(x**2)</span>
+
+<span class="cm"># Daha mürəkkəb: y = e^(3x²+1)</span>
+<span class="kw">from</span> sympy <span class="kw">import</span> exp
+y2 = <span class="fn">exp</span>(<span class="num">3</span>*x**<span class="num">2</span> + <span class="num">1</span>)
+<span class="fn">print</span>(<span class="fn">diff</span>(y2, x))  <span class="cm"># 6*x*exp(3*x**2 + 1)</span></pre></div>
+  </div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Neyron Şəbəkəsində — Geri Yayılma</div>
+  <div class="cb-text">Zəncir qaydası süni intellektin qəlbindədir. Neyron şəbəkəsinin öyrənməsi — backpropagation — zəncir qaydasının çoxqatlı tətbiqindən başqa bir şey deyil.</div>
+  <div class="insight-box tip"><div class="insight-icon">💡</div><div class="insight-content"><strong>PyTorch / TensorFlow</strong>Bu kitabxanalar zəncir qaydasını avtomatik hesablayır (autograd). .backward() çağırdıqda bütün qradientlər zəncir qaydası ilə hesablanır.</div></div>
+</div>`
+  },
+  3001: {
+    title: 'QuickSort Alqoritmi',
+    desc: 'Böl-hökm et strategiyası ilə O(n log n) orta mürəkkəblikli effektiv çeşidləmə.',
+    readTime: '16 dəq', xp: '+90 XP',
+    tags: ['Proqramlaşdırma','Alqoritmlər','16 dəq'],
+    chapters: ['Fikir','Pivot seçimi','Partition','Rekursiya','Mürəkkəblik'],
+    content: `
+<div class="content-block">
+  <div class="cb-title">QuickSort Nədir?</div>
+  <div class="cb-text">QuickSort 1959-cu ildə Tony Hoare tərəfindən işlənib hazırlanmış brillant çeşidləmə alqoritmidir. "Böl-hökm et" (divide-and-conquer) paradigmasına əsaslanır. Praktikada ən sürətli çeşidləmə alqoritmlərindən hesab olunur.</div>
+  <div class="insight-box info"><div class="insight-icon">ℹ️</div><div class="insight-content"><strong>Əsas fikir</strong>Bir pivot element seç. Pivotdan kiçikləri sola, böyükləri sağa yığ (partition). İki yarını rekursiv çeşidlə.</div></div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Mürəkkəblik Analizi</div>
+  <div class="formula-box">
+    <span class="formula">Orta hal: O(n log n)</span>
+    <div class="formula-note">Ən pis hal: O(n²) — pivot hər dəfə ən kiçik/böyük seçildikdə. Ən yaxşı hal: O(n log n) — pivot orta elementi göstərəndə.</div>
+  </div>
+</div>
+<div class="content-block">
+  <div class="cb-title">Python — Tam İmplementasiya</div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python</span><button class="code-copy" onclick="copyCode(this)">📋 Kopyala</button></div>
+    <div class="code-body"><pre><span class="kw">def</span> <span class="fn">quicksort</span>(arr):
+    <span class="cm"># Baza hal: 0 və ya 1 elementli siyahı</span>
+    <span class="kw">if</span> <span class="fn">len</span>(arr) <= <span class="num">1</span>:
+        <span class="kw">return</span> arr
+
+    <span class="cm"># Pivot: orta elementi seç</span>
+    pivot = arr[<span class="fn">len</span>(arr) // <span class="num">2</span>]
+
+    <span class="cm"># Partition: üç qrupa böl</span>
+    left   = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x < pivot]
+    middle = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x == pivot]
+    right  = [x <span class="kw">for</span> x <span class="kw">in</span> arr <span class="kw">if</span> x > pivot]
+
+    <span class="cm"># Rekursiv çeşidlə və birləşdir</span>
+    <span class="kw">return</span> <span class="fn">quicksort</span>(left) + middle + <span class="fn">quicksort</span>(right)
+
+<span class="cm"># Test</span>
+data = [<span class="num">64</span>, <span class="num">34</span>, <span class="num">25</span>, <span class="num">12</span>, <span class="num">22</span>, <span class="num">11</span>, <span class="num">90</span>]
+<span class="fn">print</span>(<span class="fn">quicksort</span>(data))
+<span class="cm"># [11, 12, 22, 25, 34, 64, 90]</span></pre></div>
+  </div>
+</div>
+<div class="content-block">
+  <div class="cb-title">In-Place QuickSort (Daha Effektiv)</div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — In-Place</span><button class="code-copy" onclick="copyCode(this)">📋 Kopyala</button></div>
+    <div class="code-body"><pre><span class="kw">def</span> <span class="fn">partition</span>(arr, low, high):
+    pivot = arr[high]
+    i = low - <span class="num">1</span>
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(low, high):
+        <span class="kw">if</span> arr[j] <= pivot:
+            i += <span class="num">1</span>
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i+<span class="num">1</span>], arr[high] = arr[high], arr[i+<span class="num">1</span>]
+    <span class="kw">return</span> i + <span class="num">1</span>
+
+<span class="kw">def</span> <span class="fn">quicksort_inplace</span>(arr, low=<span class="num">0</span>, high=<span class="kw">None</span>):
+    <span class="kw">if</span> high <span class="kw">is</span> <span class="kw">None</span>: high = <span class="fn">len</span>(arr) - <span class="num">1</span>
+    <span class="kw">if</span> low < high:
+        pi = <span class="fn">partition</span>(arr, low, high)
+        <span class="fn">quicksort_inplace</span>(arr, low, pi-<span class="num">1</span>)
+        <span class="fn">quicksort_inplace</span>(arr, pi+<span class="num">1</span>, high)</pre></div>
+  </div>
+  <div class="insight-box warn"><div class="insight-icon">⚠️</div><div class="insight-content"><strong>Pivot Seçimi Vacibdir</strong>Əgər hər dəfə ilk elementi pivot seçsəniz və siyahı artıq çeşidlidirsə, O(n²) ən pis hala düşərsiz. Təsadüfi pivot və ya "median-of-three" metodunu istifadə edin.</div></div>
+</div>
+<div class="content-block">
+  <div class="cb-title">MergeSort vs QuickSort Müqayisəsi</div>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">🏃</div><div class="step-text"><strong>QuickSort:</strong> Praktikada daha sürətli (cache-friendly), yaddaş O(log n). Ən pis hal O(n²).</div></li>
+    <li class="step-item"><div class="step-num">🔒</div><div class="step-text"><strong>MergeSort:</strong> Daima O(n log n), stabil çeşidləmə, lakin O(n) əlavə yaddaş tələb edir.</div></li>
+    <li class="step-item"><div class="step-num">📦</div><div class="step-text"><strong>Python sort():</strong> TimSort istifadə edir — Merge + Insertion sortun hibridi, praktikada ikisindən də sürətli.</div></li>
+  </ul>
+</div>`
+  }
+};
+
+// Default lesson for unknown IDs
+function getDefaultLesson(id) {
+  return {
+    title: 'Dərs ' + id,
+    desc: 'Bu dərsin məzmunu hazırlanır...',
+    readTime: '10 dəq', xp: '+50 XP',
+    tags: ['Dərs', id + ' dəq'],
+    chapters: ['Giriş', 'Əsas mövzu', 'Nümunə', 'Nəticə'],
+    content: `<div class="content-block"><div class="cb-title">Dərs məzmunu</div><div class="cb-text">Bu dərsin tam məzmunu hazırda yüklənir. Lütfən daha sonra yoxlayın.</div><div class="insight-box tip"><div class="insight-icon">💡</div><div class="insight-content"><strong>Məsləhət</strong>Mövcud dərsləri nəzərdən keçirin: Matris Vurması (1002), Zəncir Qaydası (2002), QuickSort (3001).</div></div></div>`
+  };
+}
+
+const QUIZ_QUESTIONS = [
+  {q:'A(2×3) × B(3×4) vurmasının nəticə matrisinin ölçüsü nədir?',
+    opts:['2×4','3×3','2×3','3×4'], answer:0,
+    exp:'A(m×k)×B(k×n)=C(m×n). Burda m=2, n=4, ona görə 2×4.'},
+  {q:'f(x)=x³ funksiyasının törəməsi hansıdır?',
+    opts:['3x','x²','3x²','2x³'], answer:2,
+    exp:'Güc qaydası: d/dx(xⁿ) = n·xⁿ⁻¹. Ona görə d/dx(x³) = 3x².'},
+  {q:'QuickSort-un orta hal zaman mürəkkəbliyi nədir?',
+    opts:['O(n²)','O(n log n)','O(n)','O(log n)'], answer:1,
+    exp:'QuickSort-un orta halda zaman mürəkkəbliyi O(n log n)-dir.'},
+  {q:'Aşağıdakılardan hansı mürəkkəb funksiyaların törəməsini tapmaq üçün istifadə edilir?',
+    opts:['Cəm qaydası','Hasili qaydası','Zəncir qaydası','Qismən törəmə'], answer:2,
+    exp:'Zəncir qaydası (chain rule) mürəkkəb funksiyaların törəməsini hesablamaq üçün istifadə edilir.'},
+  {q:'Normal paylanmada median, orta və mod arasındakı əlaqə nədir?',
+    opts:['Orta > Median > Mod','Hamısı bərabərdir','Mod > Orta > Median','Median > Mod > Orta'], answer:1,
+    exp:'Simmetrik normal paylanmada orta (mean), median və mod eyni dəyərə bərabərdir.'},
+  {q:'Linked List-də sonuna element əlavə etmə mürəkkəbliyi (quyruğa çatmaq üçün) nədir?',
+    opts:['O(1)','O(log n)','O(n)','O(n²)'], answer:2,
+    exp:'Sadə linked listdə axıra çatmaq üçün bütün siyahı keçilməlidir: O(n). Tail pointeri saxlarsaq O(1) olar.'}
+];
+
+const DOWNLOADS = [
+  {id:1, title:'Xətti Cəbr Tam Konspekt', desc:'Matris, vektor, xətti transformasiya — bütün mövzular, izahlı nümunələr ilə', type:'pdf', size:'3.2 MB', icon:'📄', locked:false, color:'fi-pink'},
+  {id:2, title:'Diferensial Hesab Formullar', desc:'Törəmə qaydaları, inteqral cədvəli, əsas limitlər — sürətli referans vərəqi', type:'pdf', size:'1.8 MB', icon:'📋', locked:false, color:'fi-purple'},
+  {id:3, title:'Alqoritm Vizualizasiyaları', desc:'QuickSort, MergeSort, BFS, DFS — animasiyalı izahatlar ilə PPT formatında', type:'ppt', size:'8.4 MB', icon:'📊', locked:true, color:'fi-neon'},
+  {id:4, title:'Python Proqramlaşdırma Paketi', desc:'Bütün alqoritm nümunələri, data struktur implementasiyaları, test faylları', type:'zip', size:'2.1 MB', icon:'🗂️', locked:false, color:'fi-amber'},
+  {id:5, title:'Statistika & Ehtimal Kitabçası', desc:'Normal paylanma, Bayes teoremi, hipotez yoxlaması — tam dərs materialı', type:'pdf', size:'5.6 MB', icon:'📈', locked:true, color:'fi-blue'},
+  {id:6, title:'LaTeX Formula Şablonları', desc:'Riyazi yazılar üçün hazır LaTeX şablonlar, makrolar, nümunə sənədlər', type:'zip', size:'0.9 MB', icon:'✏️', locked:false, color:'fi-green'}
+];
+
+const ACHIEVEMENTS = [
+  {icon:'🚀', name:'İlk Uçuş', desc:'İlk dərsi tamamla', locked:false},
+  {icon:'🔥', name:'7 Gün Streak', desc:'7 gün ardıcıl', locked:false},
+  {icon:'🧠', name:'Cəbr Ustası', desc:'10 xətti cəbr dərsi', locked:false},
+  {icon:'⚡', name:'Quiz Pro', desc:'5 quiz tamamla', locked:false},
+  {icon:'💎', name:'Premium Yolçu', desc:'Premium əldə et', locked:true},
+  {icon:'🌟', name:'Top 10%', desc:'Liderboard top 10', locked:false},
+  {icon:'📥', name:'Kolleksioner', desc:'10 material yüklə', locked:true},
+  {icon:'🏆', name:'Hər Şeyi Bil', desc:'100 dərs tamamla', locked:true},
+  {icon:'🤖', name:'AI Dostu', desc:'50 AI sualı', locked:false},
+  {icon:'🌌', name:'Kəşfçi', desc:'5 fənn öyrən', locked:true},
+  {icon:'⭐', name:'Mükəmməl', desc:'10 quizdə 100%', locked:true},
+  {icon:'🎓', name:'Məzun', desc:'Sertifikat al', locked:true}
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentUser = null;
+let currentPage = 'dashboard';
+let currentSubjectId = null;
+let currentLessonId = null;
+let quizState = { q: 0, score: 0, answered: false };
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function openAuth(tab='login'){
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab);
+}
+function closeAuth(){ document.getElementById('authModal').classList.remove('open'); }
+
+function switchTab(tab){
+  document.getElementById('loginTab').classList.toggle('active', tab==='login');
+  document.getElementById('registerTab').classList.toggle('active', tab==='register');
+  document.getElementById('loginForm').style.display = tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = tab==='register'?'block':'none';
+}
+
+function quickLogin(role){
+  const map = {admin:USERS[0], premium:USERS[1], free:USERS[2]};
+  loginUser(map[role]);
+}
+
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pwd = document.getElementById('loginPwd').value;
+  const user = USERS.find(u => u.email===email && u.password===pwd);
+  if(!user){ showToast('Email və ya şifrə yanlışdır','error'); return; }
+  loginUser(user);
+}
+
+function doRegister(){
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pwd = document.getElementById('regPwd').value;
+  if(!name||!email||pwd.length<6){ showToast('Bütün sahələri doldurun (şifrə min 6 simvol)','error'); return; }
+  const newUser = {id:Date.now(), name, email, password:pwd, role:'free', xp:0, level:1, streak:0, lessons:0};
+  USERS.push(newUser);
+  loginUser(newUser);
+  showToast('Uğurla qeydiyyatdan keçdiniz! 🎉','success');
+}
+
+function loginUser(user){
+  currentUser = user;
+  closeAuth();
+  document.getElementById('landingPage').classList.remove('visible');
+  document.getElementById('mainApp').style.display = 'flex';
+  setupSidebar();
+  renderAll();
+  navigate('dashboard');
+  showToast(`Xoş gəlmisiniz, ${user.name.split(' ')[0]}! 👋`, 'success');
+}
+
+function doLogout(){
+  currentUser = null;
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('landingPage').classList.add('visible');
+  showToast('Sistemdən çıxdınız', 'info');
+}
+
+// ═══════════════════════════════════════════
+// SIDEBAR SETUP
+// ═══════════════════════════════════════════
+function setupSidebar(){
+  const u = currentUser;
+  document.getElementById('sidebarAvatar').textContent = u.name[0];
+  document.getElementById('sidebarName').textContent = u.name;
+  const roleEl = document.getElementById('sidebarRole');
+  roleEl.textContent = u.role === 'admin' ? '🛡 Admin' : u.role === 'premium' ? '⭐ Premium' : '🆓 Pulsuz';
+  roleEl.className = 'user-role role-' + u.role;
+  document.getElementById('adminNav').style.display = u.role === 'admin' ? 'flex' : 'none';
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function navigate(page){
+  document.querySelectorAll('.page-section').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+  currentPage = page;
+  const el = document.getElementById('page-' + page);
+  if(el) el.classList.add('visible');
+
+  const navMap = {dashboard:'Dashboard',subjects:'Dərslər',ai:'AI Köməkçi',quiz:'Quiz',downloads:'Materiallar',profile:'Profil',premium:'Premium',admin:'Admin Panel',lesson:'Dərs'};
+  document.getElementById('breadcrumb').textContent = navMap[page] || page;
+
+  // activate nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+page+"'")) n.classList.add('active');
+  });
+
+  if(page==='quiz') initQuiz();
+  if(page==='downloads') renderDownloads();
+  if(page==='profile') renderProfile();
+  if(page==='admin') renderAdmin();
+  if(page==='subjects'){ document.getElementById('subjects-view').style.display='block'; document.getElementById('topics-view').style.display='none'; }
+
+  closeMobileSidebar();
+}
+
+// ═══════════════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════════════
+function renderAll(){
+  renderDashboard();
+  renderSubjects();
+}
+
+function renderDashboard(){
+  const u = currentUser;
+  document.getElementById('dashGreeting').textContent = `Xoş gəlmisiniz, ${u.name.split(' ')[0]} 👋`;
+  document.getElementById('xpVal').textContent = `${u.xp.toLocaleString()} / ${(u.level*500+1500).toLocaleString()} XP`;
+  document.getElementById('xpFill').style.width = Math.min(100, (u.xp % (u.level*500+1500)) / (u.level*500+1500) * 100).toFixed(0) + '%';
+  document.getElementById('levelNum').textContent = u.level;
+  document.getElementById('dstat1').textContent = u.lessons;
+
+  const grid = document.getElementById('dashSubjects');
+  grid.innerHTML = SUBJECTS.map(s => subjectCardHTML(s)).join('');
+}
+
+function subjectCardHTML(s){
+  const prog = [62,45,78,30,55];
+  const idx = s.id - 1;
+  const colors = ['var(--neon)','var(--neon2)','var(--neon3)','var(--neon4)','var(--neon5)'];
+  return `
+  <div class="subject-card sc-${s.color}" onclick="openSubject(${s.id})">
+    <span class="subject-icon">${s.icon}</span>
+    <div class="subject-name">${s.name}</div>
+    <div class="subject-meta"><span>📚 ${s.lessons} dərs</span><span>📂 ${s.topics} mövzu</span></div>
+    <div class="subject-progress">
+      <div class="subject-prog-bar"><div class="subject-prog-fill" style="width:${prog[idx]}%;background:${colors[idx]}"></div></div>
+      <div class="subject-prog-label">${prog[idx]}% tamamlandı</div>
+    </div>
+  </div>`;
+}
+
+function renderSubjects(){
+  document.getElementById('allSubjects').innerHTML = SUBJECTS.map(s => subjectCardHTML(s)).join('');
+}
+
+// ═══════════════════════════════════════════
+// SUBJECTS / TOPICS / LESSONS
+// ═══════════════════════════════════════════
+function openSubject(id){
+  currentSubjectId = id;
+  const subj = SUBJECTS.find(s=>s.id===id);
+  navigate('subjects');
+  document.getElementById('subjects-view').style.display='none';
+  document.getElementById('topics-view').style.display='block';
+  document.getElementById('topicSubjectName').textContent = subj.icon + ' ' + subj.name;
+  document.getElementById('topicSubjectDesc').textContent = subj.desc;
+  renderTopics(subj);
+}
+
+function showSubjectsView(){
+  document.getElementById('subjects-view').style.display='block';
+  document.getElementById('topics-view').style.display='none';
+}
+
+function renderTopics(subj){
+  const list = document.getElementById('topicsList');
+  list.innerHTML = subj.topics_list.map((t,i) => `
+  <div class="topic-item" id="topic-${t.id}">
+    <div class="topic-header" onclick="toggleTopic(${t.id})">
+      <div class="topic-num">T${i+1}</div>
+      <div class="topic-info">
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-meta">${t.lessons.length} dərs · ${t.lessons.filter(l=>!l.premium).length} pulsuz</div>
+      </div>
+      <div class="topic-toggle">▶</div>
+    </div>
+    <div class="lessons-list">
+      ${t.lessons.map(l => lessonItemHTML(l)).join('')}
+    </div>
+  </div>`).join('');
+  // Open first topic
+  if(subj.topics_list[0]) toggleTopic(subj.topics_list[0].id);
+}
+
+function lessonItemHTML(l){
+  const isLocked = l.premium && currentUser.role === 'free';
+  return `
+  <div class="lesson-item ${isLocked?'locked':''}" onclick="${isLocked?`showToast('Bu dərs Premium üçündür ⭐','warning')`:`openLesson(${l.id})`}">
+    <div class="lesson-dot ${isLocked?'ld-lock':'ld-active'}"></div>
+    <div class="lesson-name">${l.name}</div>
+    <div class="lesson-dur">${l.dur}</div>
+    <span class="lesson-badge ${l.premium?'lb-premium':'lb-free'}">${l.premium?'⭐':'✓'}</span>
+  </div>`;
+}
+
+function toggleTopic(id){
+  const el = document.getElementById('topic-'+id);
+  el.classList.toggle('open');
+}
+
+function openLesson(id){
+  currentLessonId = id;
+  const data = LESSON_CONTENT[id] || getDefaultLesson(id);
+  navigate('lesson');
+
+  document.getElementById('lessonTitle').textContent = data.title;
+  document.getElementById('lessonDesc').textContent = data.desc;
+  document.getElementById('readTime').textContent = data.readTime;
+  document.getElementById('lessonXP').textContent = data.xp;
+  document.getElementById('lessonBody').innerHTML = data.content;
+
+  const tags = data.tags;
+  document.getElementById('lessonTags').innerHTML = `
+    <span class="lesson-tag lt-subj">${tags[0]||'Dərs'}</span>
+    <span class="lesson-tag lt-topic">${tags[1]||''}</span>
+    <span class="lesson-tag lt-dur">⏱ ${tags[2]||''}</span>`;
+
+  const chapters = data.chapters || [];
+  document.getElementById('chapterList').innerHTML = chapters.map((ch,i) =>
+    `<div class="chapter-item ${i===0?'active':''}" onclick="activateChapter(this)">${'<div class="chapter-dot"></div>'}${ch}</div>`
+  ).join('');
+}
+
+function activateChapter(el){
+  document.querySelectorAll('.chapter-item').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function backFromLesson(){
+  const subj = SUBJECTS.find(s => s.id === currentSubjectId);
+  if(subj){ navigate('subjects'); openSubject(currentSubjectId); }
+  else navigate('subjects');
+}
+
+function completeLesson(){
+  currentUser.xp += 80;
+  currentUser.lessons += 1;
+  showToast('🎉 Dərs tamamlandı! +80 XP qazandınız', 'success');
+  document.getElementById('xpVal').textContent = `${currentUser.xp.toLocaleString()} XP`;
+  setTimeout(() => backFromLesson(), 1200);
+}
+
+function copyCode(btn){
+  const code = btn.closest('.code-block').querySelector('pre').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast('Kod kopyalandı! 📋', 'success'));
+}
+
+// ═══════════════════════════════════════════
+// AI CHAT
+// ═══════════════════════════════════════════
+const AI_RESPONSES = {
+  'matris': 'Matris vurması üçün **A(m×k) × B(k×n) = C(m×n)** qaydası tətbiq olunur. Hər C[i][j] elementi, A-nın i-ci sırası ilə B-nin j-ci sütununun skalyar hasilidir:\n\nC[i][j] = Σ(k) A[i][k] × B[k][j]\n\nPython-da: `C = np.dot(A, B)` və ya `C = A @ B`',
+  'zəncir': 'Zəncir qaydası (Chain Rule) mürəkkəb funksiyaların törəməsi üçündür:\n\n**[f(g(x))]′ = f′(g(x)) · g′(x)**\n\nMəsələn: y = sin(x²) üçün\n• Xarici: sin(u), törəməsi cos(u)\n• Daxili: x², törəməsi 2x\n• Cavab: dy/dx = cos(x²) · 2x = 2x·cos(x²)\n\nNeyron şəbəkəsinin backpropagation-u tamamilə bu qaydasına əsaslanır!',
+  'quicksort': 'QuickSort **"böl-hökm et"** strategiyasına əsaslanır:\n\n1. Pivot seç (adətən orta element)\n2. Pivotdan kiçikləri sola, böyükləri sağa\n3. İki yarını rekursiv çeşidlə\n\n**Mürəkkəblik:**\n• Orta hal: O(n log n) ✓\n• Ən pis hal: O(n²) — hər dəfə ən kiçik/böyük pivot seçiləndə\n\nPraktikada ən sürətli çeşidləmə sayılır, çünki cache-friendly-dir.',
+  'big o': 'Big O notasiyası alqoritmin **ən pis halda** necə böyüdüyünü göstərir:\n\n• O(1) — Sabit (array indexing)\n• O(log n) — Logaritmik (binary search)\n• O(n) — Xətti (linear scan)\n• O(n log n) — QuickSort, MergeSort\n• O(n²) — Bubble Sort, Selection Sort\n• O(2ⁿ) — Rekursiv Fibonacci (naif)\n\nQayda: Sabitleri və aşağı dərəcəli üzvləri atın. O(2n+5) = O(n)',
+  'inteqral': 'İnteqral iki əsas tipə bölünür:\n\n**Qeyri-müəyyən inteqral:** ∫f(x)dx = F(x) + C\n• F(x)-in törəməsi f(x)-dir\n\n**Müəyyən inteqral:** ∫ₐᵇf(x)dx = F(b) - F(a)\n• a ilə b arasındakı əyri altı sahə\n\n**Əsas formullar:**\n• ∫xⁿdx = xⁿ⁺¹/(n+1) + C\n• ∫eˣdx = eˣ + C\n• ∫sin(x)dx = -cos(x) + C',
+  'normal': 'Normal paylanma (Gauss əyrisi) statistikanın ən vacib paylanmasıdır:\n\n**f(x) = (1/σ√2π) · e^(-½·((x-μ)/σ)²)**\n\n• μ = orta (mean) — əyrinin mərkəzi\n• σ = standart sapma — genişlik\n\n**68-95-99.7 Qaydası:**\n• ±1σ: dəyərlərin 68%-i\n• ±2σ: dəyərlərin 95%-i\n• ±3σ: dəyərlərin 99.7%-i\n\nBoyu, IQ, ölçüm xətaları — hamısı normal paylanır.',
+  'fibonacci': 'Fibonacci ardıcıllığı: 0, 1, 1, 2, 3, 5, 8, 13, 21...\n\n**Rekursiv (yavaş — O(2ⁿ)):**\n```\ndef fib(n): return n if n<2 else fib(n-1)+fib(n-2)\n```\n\n**Dinamik Proqramlaşdırma (sürətli — O(n)):**\n```\ndef fib_dp(n):\n    dp = [0,1]\n    for i in range(2,n+1): dp.append(dp[-1]+dp[-2])\n    return dp[n]\n```\n\nAltın Nisbət φ ≈ 1.618... ilə bağlıdır: fib(n)/fib(n-1) → φ',
+};
+
+function formatAIMessage(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`(.*?)`/g, `<code style="font-family:var(--font-mono);background:rgba(74,240,196,0.1);padding:1px 5px;border-radius:4px;color:var(--neon);font-size:12px">$1</code>`)
+    .replace(/\n/g, '<br>');
+}
+
+function sendSuggestion(el){
+  document.getElementById('chatInput').value = el.textContent;
+  sendChat();
+}
+
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+
+  addChatMessage(msg, 'user');
+
+  // Show typing
+  const typingId = 'typing-' + Date.now();
+  const typingHTML = `<div class="chat-msg" id="${typingId}">
+    <div class="chat-avatar ai-avatar">🤖</div>
+    <div><div class="chat-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>
+  </div>`;
+  document.getElementById('chatMessages').insertAdjacentHTML('beforeend', typingHTML);
+  scrollChat();
+
+  setTimeout(() => {
+    document.getElementById(typingId)?.remove();
+    const lower = msg.toLowerCase();
+    let response = 'Bu mövzu haqqında ətraflı məlumat vermək üçün hazırda hazırlıq aparıram. Lakin sizi Dərslər bölməsinə yönləndirə bilərəm — orada bu mövzu haqqında tam material var! 📚';
+    for(const key of Object.keys(AI_RESPONSES)){
+      if(lower.includes(key)){ response = AI_RESPONSES[key]; break; }
+    }
+    addChatMessage(response, 'ai');
+  }, 1200 + Math.random()*800);
+}
+
+function addChatMessage(text, role){
+  const msgs = document.getElementById('chatMessages');
+  const now = new Date().toLocaleTimeString('az-AZ', {hour:'2-digit',minute:'2-digit'});
+  if(role === 'user'){
+    msgs.insertAdjacentHTML('beforeend', `
+      <div class="chat-msg user">
+        <div class="chat-avatar user-av">${currentUser.name[0]}</div>
+        <div><div class="chat-bubble">${text}</div><div class="chat-time" style="text-align:right">${now}</div></div>
+      </div>`);
+  } else {
+    msgs.insertAdjacentHTML('beforeend', `
+      <div class="chat-msg">
+        <div class="chat-avatar ai-avatar">🤖</div>
+        <div><div class="chat-bubble">${formatAIMessage(text)}</div><div class="chat-time">${now}</div></div>
+      </div>`);
+  }
+  scrollChat();
+}
+
+function scrollChat(){
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
+function initQuiz(){
+  quizState = {q:0, score:0, answered:false};
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizCard').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const {q} = quizState;
+  const total = QUIZ_QUESTIONS.length;
+  document.getElementById('quizFill').style.width = (q/total*100)+'%';
+  document.getElementById('quizQNum').textContent = `Sual ${q+1} / ${total}`;
+  document.getElementById('quizQuestion').textContent = QUIZ_QUESTIONS[q].q;
+  document.getElementById('quizNext').classList.remove('show');
+
+  const opts = QUIZ_QUESTIONS[q].opts;
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizOptions').innerHTML = opts.map((opt,i) =>
+    `<div class="quiz-option" onclick="selectOption(this,${i})">
+      <span class="opt-letter">${letters[i]}</span>${opt}
+    </div>`).join('');
+  quizState.answered = false;
+}
+
+function selectOption(el, idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const correct = QUIZ_QUESTIONS[quizState.q].answer;
+  document.querySelectorAll('.quiz-option').forEach((o,i) => {
+    if(i===correct) o.classList.add('correct');
+    else if(i===idx && idx!==correct) o.classList.add('wrong');
+  });
+  if(idx===correct) quizState.score++;
+  document.getElementById('quizNext').classList.add('show');
+}
+
+function nextQuestion(){
+  quizState.q++;
+  if(quizState.q >= QUIZ_QUESTIONS.length){
+    showQuizResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showQuizResult(){
+  document.getElementById('quizCard').style.display='none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+  const s = quizState.score, t = QUIZ_QUESTIONS.length;
+  const pct = Math.round(s/t*100);
+  const deg = Math.round(pct/100*360);
+  document.getElementById('quizResult').querySelector('.result-ring').style.setProperty('--score-deg', deg+'deg');
+  document.getElementById('resultScore').textContent = s+'/'+t;
+  const labels = {100:'Möhtəşəm! 🏆', 83:'Əla! ⭐', 67:'Yaxşı! 👍', 50:'Orta 📚', 0:'Davam et! 💪'};
+  let label = 'Davam et! 💪';
+  for(const k of Object.keys(labels).map(Number).sort((a,b)=>b-a)){
+    if(pct>=k){label=labels[k];break;}
+  }
+  document.getElementById('resultLabel').textContent = label;
+  document.getElementById('resultSub').textContent = `${s} doğru, ${t-s} yanlış. Orta: ${pct}%`;
+  const xpEarned = s*20;
+  document.getElementById('resultXP').textContent = `🏆 +${xpEarned} XP Qazandınız!`;
+  currentUser.xp += xpEarned;
+  document.getElementById('quizFill').style.width = '100%';
+}
+
+function restartQuiz(){ initQuiz(); }
+
+// ═══════════════════════════════════════════
+// DOWNLOADS
+// ═══════════════════════════════════════════
+function renderDownloads(){
+  const grid = document.getElementById('downloadsGrid');
+  grid.innerHTML = DOWNLOADS.map(d => {
+    const isLocked = d.locked && currentUser.role === 'free';
+    return `
+    <div class="download-card ${isLocked?'locked':''}">
+      ${isLocked?'<div class="dl-lock-badge">⭐ Premium</div>':''}
+      <div class="dl-icon-wrap ${d.color}">${d.icon}</div>
+      <div class="dl-title">${d.title}</div>
+      <div class="dl-desc">${d.desc}</div>
+      <div class="dl-meta">
+        <span class="dl-type dl-${d.type}">${d.type.toUpperCase()}</span>
+        <span class="dl-size">📦 ${d.size}</span>
+      </div>
+      ${isLocked
+        ? `<button class="dl-btn dl-btn-locked" onclick="showToast('Premium abunə lazımdır ⭐','warning')">🔒 Premium Lazımdır</button>`
+        : `<button class="dl-btn dl-btn-free" onclick="simulateDownload('${d.title}','${d.type}')">⬇️ Yüklə</button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function simulateDownload(name, type){
+  showToast(`📥 "${name}" yüklənir...`, 'info');
+  setTimeout(() => showToast(`✅ ${name}.${type} uğurla yükləndi!`, 'success'), 2000);
+}
+
+// ═══════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════
+function renderProfile(){
+  const u = currentUser;
+  document.getElementById('profileAvatar').textContent = u.name[0];
+  document.getElementById('profileLevel').textContent = u.level;
+  document.getElementById('profileName').textContent = u.name;
+  document.getElementById('profileEmail').textContent = u.email;
+
+  const roleColors = {free:'rgba(255,107,157,0.15)','border-color':'var(--neon3)',premium:'rgba(255,209,102,0.15)',admin:'rgba(74,240,196,0.15)'};
+  const roleBadge = {free:'🆓 Pulsuz İstifadəçi',premium:'⭐ Premium Üzv',admin:'🛡 Administrator'};
+  document.getElementById('profileBadges').innerHTML = `
+    <span class="profile-badge" style="background:${u.role==='admin'?'rgba(74,240,196,0.12)':u.role==='premium'?'rgba(255,209,102,0.12)':'rgba(255,107,157,0.12)'};border-color:${u.role==='admin'?'var(--neon)':u.role==='premium'?'var(--neon4)':'var(--neon3)'}">
+      ${roleBadge[u.role]}
+    </span>
+    <span class="profile-badge" style="background:rgba(123,108,255,0.12);border-color:var(--neon2)">🔥 ${u.streak} Gün Streak</span>
+    <span class="profile-badge" style="background:rgba(168,255,120,0.12);border-color:var(--neon6)">Səviyyə ${u.level}</span>`;
+
+  document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENTS.map(a =>
+    `<div class="achievement-item ${a.locked?'locked':''}">
+      <span class="ach-icon">${a.icon}</span>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════
+function renderAdmin(){
+  document.getElementById('adminUserTable').innerHTML = USERS.map(u => `
+    <tr>
+      <td><strong>${u.name}</strong></td>
+      <td style="font-size:12px;color:var(--text2);font-family:var(--font-mono)">${u.email}</td>
+      <td>
+        <select class="role-select" onchange="changeRole(${u.id},this.value)">
+          <option value="free" ${u.role==='free'?'selected':''}>Pulsuz</option>
+          <option value="premium" ${u.role==='premium'?'selected':''}>Premium</option>
+          <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+        </select>
+      </td>
+    </tr>`).join('');
+}
+
+function changeRole(uid, role){
+  const u = USERS.find(u=>u.id===uid);
+  if(u) { u.role = role; showToast(`${u.name}-in rolu ${role} olaraq dəyişdirildi`, 'success'); }
+}
+
+function addSubject(){
+  const name = document.getElementById('newSubjName').value.trim();
+  const icon = document.getElementById('newSubjIcon').value.trim() || '📖';
+  const desc = document.getElementById('newSubjDesc').value.trim();
+  if(!name){ showToast('Fənn adını yazın','error'); return; }
+  const newSubj = {id:Date.now(), name, icon, color:'c1', desc:desc||name+' fənni', topics:0, lessons:0, topics_list:[]};
+  SUBJECTS.push(newSubj);
+  renderSubjects();
+  document.getElementById('newSubjName').value='';
+  document.getElementById('newSubjIcon').value='';
+  document.getElementById('newSubjDesc').value='';
+  showToast(`✅ "${name}" fənni əlavə edildi!`, 'success');
+}
+
+// ═══════════════════════════════════════════
+// COUNTER ANIMATION
+// ═══════════════════════════════════════════
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    let current = 0;
+    const step = target / 80;
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString() + suffix;
+      if(current >= target) clearInterval(interval);
+    }, 20);
+  });
+}
+
+// ═══════════════════════════════════════════
+// 3D TILT
+// ═══════════════════════════════════════════
+function tilt3d(el, e){
+  const rect = el.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
+  const tX = (y - 0.5) * -12;
+  const tY = (x - 0.5) * 12;
+  el.style.transform = `perspective(800px) rotateX(${tX}deg) rotateY(${tY}deg) translateY(-6px)`;
+  el.style.setProperty('--mx', (x*100)+'%');
+  el.style.setProperty('--my', (y*100)+'%');
+}
+function resetTilt(el){
+  el.style.transform = '';
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg, type='success'){
+  const icons = {success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  const container = document.getElementById('toastContainer');
+  const div = document.createElement('div');
+  div.className = `toast ${type}`;
+  div.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  container.appendChild(div);
+  setTimeout(() => { div.style.opacity='0'; div.style.transition='opacity 0.3s'; setTimeout(()=>div.remove(),300); }, 3500);
+}
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+function handleSearch(val){
+  if(!val.trim()) return;
+  const lower = val.toLowerCase();
+  const result = [];
+  SUBJECTS.forEach(s => {
+    s.topics_list.forEach(t => {
+      t.lessons.forEach(l => {
+        if(l.name.toLowerCase().includes(lower) || s.name.toLowerCase().includes(lower)){
+          result.push({subj:s, lesson:l});
+        }
+      });
+    });
+  });
+  if(result.length > 0){
+    showToast(`🔍 ${result.length} nəticə tapıldı`, 'info');
+  }
+}
+
+// ═══════════════════════════════════════════
+// MOBILE SIDEBAR
+// ═══════════════════════════════════════════
+function toggleMobileSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeMobileSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('load', () => {
+  setTimeout(animateCounters, 500);
+});
+</script>
+</body>
+</html>
